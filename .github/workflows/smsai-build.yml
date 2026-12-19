@@ -19,7 +19,7 @@ jobs:
       - name: build
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1 || (tail -80 build.log; exit 1)
+          ./gradlew assembleDebug --no-daemon --stacktrace > build.log 2>&1 || (grep -nE "^e: |error:|Caused by|What went wrong" build.log | head -30; exit 1)
           find app/build/outputs/apk -name '*.apk'
       - name: release
         env:
