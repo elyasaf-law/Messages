@@ -308,7 +308,25 @@ class ThreadActivity : SimpleActivity() {
         }
 
         val bottomBarColor = getBottomBarColor()
-        binding.messageHolder.root.setBackgroundColor(bottomBarColor)
+        binding.messageHolder.root.setBackgroundColor(getProperBackgroundColor())
+        run {
+            val tc = getProperTextColor()
+            val pc = getProperPrimaryColor()
+            val d = resources.displayMetrics.density
+            val pill = android.graphics.drawable.GradientDrawable().apply {
+                setColor(android.graphics.Color.argb(28, android.graphics.Color.red(tc), android.graphics.Color.green(tc), android.graphics.Color.blue(tc)))
+                cornerRadius = 26 * d
+            }
+            binding.messageHolder.threadTypeMessage.background = pill
+            binding.messageHolder.threadTypeMessage.setPadding((16 * d).toInt(), (10 * d).toInt(), (16 * d).toInt(), (10 * d).toInt())
+            val onPrimary = if ((android.graphics.Color.red(pc) * 299 + android.graphics.Color.green(pc) * 587 + android.graphics.Color.blue(pc) * 114) / 1000 > 140) android.graphics.Color.BLACK else android.graphics.Color.WHITE
+            binding.messageHolder.threadSendMessage.background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(pc)
+            }
+            binding.messageHolder.threadSendMessage.setTextColor(onPrimary)
+            binding.messageHolder.threadSendMessage.compoundDrawableTintList = android.content.res.ColorStateList.valueOf(onPrimary)
+        }
         binding.shortCodeHolder.root.setBackgroundColor(bottomBarColor)
     }
 
@@ -1047,7 +1065,7 @@ class ThreadActivity : SimpleActivity() {
             hideKeyboard()
             binding.messageHolder.threadTypeMessage.text?.clear()
             binding.messageHolder.root.beGone()
-            binding.shortCodeHolder.root.beVisible()
+            
             val textColor = getProperTextColor()
             binding.shortCodeHolder.replyDisabledText.setTextColor(textColor)
             binding.shortCodeHolder.replyDisabledInfo.apply {
