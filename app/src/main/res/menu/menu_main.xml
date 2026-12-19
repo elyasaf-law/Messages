@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="AppCompatResource,AlwaysShowAction">
+    <item android:id="@+id/smsai" android:showAsAction="never" android:title="SMS AI - הגדרות מענה אוטומטי" app:showAsAction="never" />
     <item
         android:id="@+id/show_recycle_bin"
         android:showAsAction="never"
