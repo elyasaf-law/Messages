@@ -30,17 +30,6 @@ class Engine {
         SmsManager sm = Build.VERSION.SDK_INT >= 31 ? c.getSystemService(SmsManager.class) : SmsManager.getDefault();
         ArrayList<String> parts = sm.divideMessage(msg);
         sm.sendMultipartTextMessage(to, null, parts, null, null);
-        try {
-            if (isDefault(c)) {
-                android.content.ContentValues v = new android.content.ContentValues();
-                v.put("address", to);
-                v.put("body", msg);
-                v.put("date", System.currentTimeMillis());
-                v.put("read", 1);
-                v.put("type", 2);
-                c.getContentResolver().insert(Telephony.Sms.Sent.CONTENT_URI, v);
-            }
-        } catch (Throwable e) { }
     }
 
     static String welcome(Context c, String n) {
@@ -274,7 +263,21 @@ class Engine {
             sys += "אתה תלמיד חכם בקי בשס ובפוסקים. ענה על שאלות בגמרא והלכה, הסבר את הסוגיה ואת דברי רשי ותוספות והראשונים, וציין מקורות (מסכת ודף). ";
         sys += "בלי עיצוב מיוחד ובלי כוכביות.";
         try {
-            String r = Ai.ask(c, cur(c, from), sys, t);
+            Models.M first = cur(c, from);
+            List<Models.M> cand = new ArrayList<>();
+            cand.add(first);
+            for (Models.M m : Models.ALL) if (m != first) cand.add(m);
+            String r = null;
+            Exception lastErr = null;
+            for (Models.M m : cand) {
+                if (Prefs.get(c, "key_" + m.provider, "").trim().isEmpty()) continue;
+                try { r = Ai.ask(c, m, sys, t); break; }
+                catch (Exception e2) { lastErr = e2; }
+            }
+            if (r == null) {
+                if (lastErr == null) return "לא הוגדר מפתח AI באף ספק";
+                throw lastErr;
+            }
             if (r.isEmpty()) return "אין תשובה";
             if (r.length() > 1400) r = r.substring(0, 1400);
             return r;
