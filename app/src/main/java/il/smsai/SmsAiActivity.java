@@ -128,11 +128,11 @@ public class SmsAiActivity extends Activity {
     }
 
     TextView helpBtn(final String title, final String msg) {
-        TextView b = tv("?", 18, true, ACC);
+        TextView b = tv("?", 12, true, ACC);
         b.setGravity(Gravity.CENTER);
         b.setBackground(box(Color.TRANSPARENT, ACC, 24));
         b.setContentDescription("הסבר: " + title);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(40), dp(40));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(26), dp(26));
         p.setMargins(dp(8), 0, 0, 0);
         b.setLayoutParams(p);
         b.setOnClickListener(v -> info(title, msg));
@@ -367,8 +367,8 @@ public class SmsAiActivity extends Activity {
         st[1] = status(c1, "הדבק", () -> { show(2); keys[0].requestFocus(); }, "מפתח AI", "בלי מפתח אי אפשר לענות. הדביקו לפחות מפתח אחד בלשונית AI.");
         st[2] = status(c1, "הוסף", () -> { show(1); numbers.requestFocus(); }, "מספר מורשה", "בלי מספר מורשה האפליקציה לא עונה לאף אחד.");
         st[3] = status(c1, "בטל", () -> askBattery(), "חיסכון בסוללה", "אם הטלפון מחסל אפליקציות ברקע, המענה נעצר. אשרו שהאפליקציה לא תיחסם.");
-        st[4] = status(c1, "אפשר", () -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)), "גישה להתראות", "נדרשת רק למצב שקט. במסך שייפתח בחרו SMS AI והדליקו. אם האפשרות אפורה: הגדרות האפליקציה, שלוש נקודות, אפשר הגדרות מוגבלות.");
-        st[5] = status(c1, "הגדר", () -> askDefault(), "אפליקציית SMS ראשית (אופציונלי)", "הדרך היחידה שאנדרואיד מאפשר למחוק הודעות באמת. אם האפליקציה תהיה הראשית, הודעות רגילות יוצגו ויישמרו על ידה בלבד. מומלץ רק בטלפון ייעודי.");
+        st[4] = new TextView(this);
+        st[5] = new TextView(this);
 
         LinearLayout c7 = card("בדיקות", null, "כלים לוודא שהכל עובד.");
         btn(c7, "בדיקת AI", true, v -> { save(); test(); });
@@ -470,7 +470,7 @@ public class SmsAiActivity extends Activity {
             tabs[i].setGravity(Gravity.CENTER);
             tabs[i].setContentDescription(tn[i]);
             tabs[i].setOnClickListener(v -> show(k));
-            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, dp(60), 1f);
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(dp(96), dp(48));
             tp.setMargins(dp(3), 0, dp(3), 0);
             bar.addView(tabs[i], tp);
         }
@@ -480,8 +480,13 @@ public class SmsAiActivity extends Activity {
         saveRow.setPadding(dp(14), dp(2), dp(14), 0);
         btn(saveRow, "שמירה", true, v -> { save(); Toast.makeText(this, "נשמר", Toast.LENGTH_SHORT).show(); });
         outer.addView(saveRow, new LinearLayout.LayoutParams(-1, -2));
-        outer.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setBackgroundColor(BG);
+        hs.addView(bar);
+        outer.addView(hs, new LinearLayout.LayoutParams(-1, -2));
 
+        outer.setOnApplyWindowInsetsListener((v, ins) -> { v.setPadding(0, ins.getSystemWindowInsetTop(), 0, ins.getSystemWindowInsetBottom()); return ins; });
         setContentView(outer);
         show(0);
         load();
@@ -742,11 +747,11 @@ public class SmsAiActivity extends Activity {
     }
 
     TextView helpBtn(final String title, final String msg) {
-        TextView b = tv("?", 18, true, ACC);
+        TextView b = tv("?", 12, true, ACC);
         b.setGravity(Gravity.CENTER);
         b.setBackground(box(Color.TRANSPARENT, ACC, 24));
         b.setContentDescription("הסבר: " + title);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(40), dp(40));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(26), dp(26));
         p.setMargins(dp(8), 0, 0, 0);
         b.setLayoutParams(p);
         b.setOnClickListener(v -> info(title, msg));
@@ -1084,7 +1089,7 @@ public class SmsAiActivity extends Activity {
             tabs[i].setGravity(Gravity.CENTER);
             tabs[i].setContentDescription(tn[i]);
             tabs[i].setOnClickListener(v -> show(k));
-            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, dp(60), 1f);
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(dp(96), dp(48));
             tp.setMargins(dp(3), 0, dp(3), 0);
             bar.addView(tabs[i], tp);
         }
@@ -1094,8 +1099,13 @@ public class SmsAiActivity extends Activity {
         saveRow.setPadding(dp(14), dp(2), dp(14), 0);
         btn(saveRow, "שמירה", true, v -> { save(); Toast.makeText(this, "נשמר", Toast.LENGTH_SHORT).show(); });
         outer.addView(saveRow, new LinearLayout.LayoutParams(-1, -2));
-        outer.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setBackgroundColor(BG);
+        hs.addView(bar);
+        outer.addView(hs, new LinearLayout.LayoutParams(-1, -2));
 
+        outer.setOnApplyWindowInsetsListener((v, ins) -> { v.setPadding(0, ins.getSystemWindowInsetTop(), 0, ins.getSystemWindowInsetBottom()); return ins; });
         setContentView(outer);
         show(0);
         load();
