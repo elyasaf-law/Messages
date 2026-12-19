@@ -37,16 +37,18 @@ import java.util.List;
 
 public class SmsAiActivity extends Activity {
     static final String NL = Prefs.NL;
-    static final int BG = Color.parseColor("#0B1020");
-    static final int CARD = Color.parseColor("#151B2E");
-    static final int EDGE = Color.parseColor("#263150");
-    static final int TXT = Color.parseColor("#F1F5F9");
-    static final int MUTED = Color.parseColor("#A8B3CF");
-    static final int ACC = Color.parseColor("#2DD4BF");
-    static final int ACC2 = Color.parseColor("#6366F1");
-    static final int OK = Color.parseColor("#4ADE80");
-    static final int BAD = Color.parseColor("#F87171");
-    static final int FIELD = Color.parseColor("#0E1426");
+    static int BG = 0;
+    static int CARD = 0;
+    static int EDGE = 0;
+    static int TXT = 0;
+    static int MUTED = 0;
+    static int ACC = 0;
+    static int ACC2 = 0;
+    static int OK = 0;
+    static int BAD = 0;
+    static int FIELD = 0;
+    static int ONACC = 0;
+    static boolean DARK = true;
 
     static final String[] URLS = {
         "https://aistudio.google.com/apikey", "https://console.anthropic.com/settings/keys",
@@ -183,7 +185,7 @@ public class SmsAiActivity extends Activity {
     EditText field(LinearLayout parent, String hint, boolean multi) {
         EditText e = new EditText(this);
         e.setHint(hint);
-        e.setHintTextColor(Color.parseColor("#6B7693"));
+        e.setHintTextColor(MUTED);
         e.setTextSize(17);
         e.setTextColor(TXT);
         e.setMinHeight(dp(52));
@@ -203,8 +205,8 @@ public class SmsAiActivity extends Activity {
         b.setAllCaps(false);
         b.setTextSize(17);
         b.setTypeface(null, Typeface.BOLD);
-        b.setTextColor(solid ? Color.parseColor("#06201C") : ACC);
-        b.setBackground(solid ? grad(ACC, Color.parseColor("#5EEAD4"), 26) : box(Color.TRANSPARENT, ACC, 26));
+        b.setTextColor(solid ? ONACC : ACC);
+        b.setBackground(solid ? box(ACC, 0, 26) : box(Color.TRANSPARENT, ACC, 26));
         b.setStateListAnimator(null);
         b.setOnClickListener(l);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(54));
@@ -233,9 +235,9 @@ public class SmsAiActivity extends Activity {
         r.setPadding(0, dp(10), 0, 0);
         TextView t = tv("", 17, true, TXT);
         r.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView b = tv(btnText, 15, true, Color.parseColor("#06201C"));
+        TextView b = tv(btnText, 15, true, ONACC);
         b.setGravity(Gravity.CENTER);
-        b.setBackground(grad(ACC, Color.parseColor("#5EEAD4"), 20));
+        b.setBackground(box(ACC, 0, 20));
         b.setPadding(dp(16), 0, dp(16), 0);
         b.setOnClickListener(v -> action.run());
         r.addView(b, new LinearLayout.LayoutParams(-2, dp(40)));
@@ -302,15 +304,28 @@ public class SmsAiActivity extends Activity {
         for (int i = 0; i < 4; i++) {
             scrolls[i].setVisibility(i == k ? View.VISIBLE : View.GONE);
             tabs[i].setTextColor(i == k ? ACC : MUTED);
-            tabs[i].setBackground(i == k ? box(Color.parseColor("#1B2540"), 0, 18) : null);
+            tabs[i].setBackground(i == k ? box(CARD, 0, 18) : null);
         }
     }
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        DARK = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        BG = DARK ? Color.parseColor("#000000") : Color.parseColor("#FFFFFF");
+        CARD = DARK ? Color.parseColor("#1F1F23") : Color.parseColor("#F1F3F8");
+        EDGE = DARK ? Color.parseColor("#2E2F36") : Color.parseColor("#DADCE3");
+        TXT = DARK ? Color.parseColor("#E6E6EA") : Color.parseColor("#1B1B1F");
+        MUTED = DARK ? Color.parseColor("#A9ABB4") : Color.parseColor("#5E6068");
+        ACC = DARK ? Color.parseColor("#9DB8F5") : Color.parseColor("#2F5BD0");
+        ACC2 = ACC;
+        ONACC = DARK ? Color.parseColor("#0B1B45") : Color.WHITE;
+        OK = DARK ? Color.parseColor("#7FD69A") : Color.parseColor("#1E8E4A");
+        BAD = DARK ? Color.parseColor("#F2908A") : Color.parseColor("#C5362E");
+        FIELD = DARK ? Color.parseColor("#141417") : Color.WHITE;
         getWindow().setStatusBarColor(BG);
-        getWindow().setNavigationBarColor(CARD);
+        getWindow().setNavigationBarColor(BG);
+        if (!DARK) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         LinearLayout outer = new LinearLayout(this);
         outer.setOrientation(LinearLayout.VERTICAL);
         outer.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -340,17 +355,17 @@ public class SmsAiActivity extends Activity {
         cur = pages[0];
         LinearLayout hero = new LinearLayout(this);
         hero.setOrientation(LinearLayout.VERTICAL);
-        hero.setBackground(grad(Color.parseColor("#0F766E"), ACC2, 24));
+        hero.setBackground(box(ACC, 0, 24));
         hero.setPadding(dp(20), dp(18), dp(20), dp(18));
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
         hp.setMargins(dp(14), dp(8), dp(14), 0);
         cur.addView(hero, hp);
         stateTxt = tv("", 26, true, Color.WHITE);
         hero.addView(stateTxt);
-        hero.addView(tv("מענה אוטומטי להודעות SMS באמצעות AI", 15, false, Color.parseColor("#E0F2FE")));
+        hero.addView(tv("מענה אוטומטי להודעות SMS באמצעות AI", 15, false, ONACC));
         sw = new Switch(this);
         sw.setText("מענה אוטומטי");
-        sw.setTextColor(Color.WHITE);
+        sw.setTextColor(ONACC);
         sw.setTextSize(18);
         sw.setMinHeight(dp(52));
         sw.setOnCheckedChangeListener((v, on) -> { if (ready) Prefs.setFlag(SmsAiActivity.this, "enabled", on); stateTxt.setText(on ? "פעיל" : "כבוי"); });
@@ -395,7 +410,7 @@ public class SmsAiActivity extends Activity {
             r.setPadding(0, dp(14), 0, 0);
             r.addView(tv(Models.PNAMES[i], 17, true, TXT), new LinearLayout.LayoutParams(0, -2, 1f));
             if (FREE[i]) {
-                TextView fr = tv("חינם", 12, true, Color.parseColor("#052E16"));
+                TextView fr = tv("חינם", 12, true, Color.WHITE);
                 fr.setGravity(Gravity.CENTER);
                 fr.setBackground(box(OK, 0, 10));
                 fr.setPadding(dp(8), dp(2), dp(8), dp(2));
