@@ -30,6 +30,17 @@ class Engine {
         SmsManager sm = Build.VERSION.SDK_INT >= 31 ? c.getSystemService(SmsManager.class) : SmsManager.getDefault();
         ArrayList<String> parts = sm.divideMessage(msg);
         sm.sendMultipartTextMessage(to, null, parts, null, null);
+        try {
+            if (isDefault(c)) {
+                android.content.ContentValues v = new android.content.ContentValues();
+                v.put("address", to);
+                v.put("body", msg);
+                v.put("date", System.currentTimeMillis());
+                v.put("read", 1);
+                v.put("type", 2);
+                c.getContentResolver().insert(Telephony.Sms.Sent.CONTENT_URI, v);
+            }
+        } catch (Throwable e) { }
     }
 
     static String welcome(Context c, String n) {
