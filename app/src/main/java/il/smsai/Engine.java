@@ -74,6 +74,21 @@ class Engine {
         return null;
     }
 
+    static List<Models.M> chain(Context c, Models.M first) {
+        List<Models.M> out = new ArrayList<>();
+        out.add(first);
+        List<Integer> nums = new ArrayList<>();
+        for (String s : Prefs.get(c, "order", "").split(",")) {
+            try { nums.add(Integer.parseInt(s.trim())); } catch (Exception e) { }
+        }
+        for (int k : new int[]{6, 3, 4, 9, 5, 1, 2, 7, 8, 10, 11, 12, 13, 14}) nums.add(k);
+        for (int k : nums) {
+            Models.M m = Models.byNum(k);
+            if (m.n == k && !out.contains(m)) out.add(m);
+        }
+        return out;
+    }
+
     static Models.M cur(Context c, String from) {
         String n = Prefs.st(c, from, "model", Prefs.get(c, "model", "6"));
         int k = 6;
@@ -254,7 +269,7 @@ class Engine {
         String tr = Transit.handle(t);
         if (tr != null) return tr;
         if (overLimit(c, from)) return "הגעת למגבלת השאלות לשעה. נסה שוב מאוחר יותר";
-        String lv = Prefs.st(c, from, "level", "2");
+        String lv = Prefs.st(c, from, "level", Prefs.get(c, "level", "2"));
         String sys = "אתה עוזר שעונה בעברית בהודעת SMS. ";
         if (lv.equals("1")) sys += "ענה בקצרה מאוד, עד שני משפטים. ";
         else if (lv.equals("3")) sys += "ענה בהרחבה ובפירוט, עד כשמונה שורות. ";
@@ -264,9 +279,7 @@ class Engine {
         sys += "בלי עיצוב מיוחד ובלי כוכביות.";
         try {
             Models.M first = cur(c, from);
-            List<Models.M> cand = new ArrayList<>();
-            cand.add(first);
-            for (Models.M m : Models.ALL) if (m != first) cand.add(m);
+            List<Models.M> cand = chain(c, first);
             String r = null;
             Exception lastErr = null;
             for (Models.M m : cand) {
