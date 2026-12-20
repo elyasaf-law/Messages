@@ -311,9 +311,9 @@ static final String NL = Prefs.NL;
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-BG = org.fossify.commons.extensions.ContextKt.getProperBackgroundColor(this);
-TXT = org.fossify.commons.extensions.ContextKt.getProperTextColor(this);
-ACC = org.fossify.commons.extensions.ContextKt.getProperPrimaryColor(this);
+BG = org.fossify.commons.extensions.Context_stylingKt.getProperBackgroundColor(this);
+TXT = org.fossify.commons.extensions.Context_stylingKt.getProperTextColor(this);
+ACC = org.fossify.commons.extensions.Context_stylingKt.getProperPrimaryColor(this);
 ACC2 = ACC;
 CARD = Color.argb(20, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
 EDGE = Color.argb(40, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
