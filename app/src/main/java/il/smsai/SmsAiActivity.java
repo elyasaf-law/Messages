@@ -36,20 +36,6 @@ import android.widget.Toast;
 import java.util.List;
 
 public class SmsAiActivity extends Activity {
-    static boolean DARK = false;
-static int ONACC = Color.WHITE;
-static final String NL = Prefs.NL;
-    static int BG = Color.parseColor("#0B1020");
-    static int CARD = Color.parseColor("#151B2E");
-    static int EDGE = Color.parseColor("#263150");
-    static int TXT = Color.parseColor("#F1F5F9");
-    static int MUTED = Color.parseColor("#A8B3CF");
-    static int ACC = Color.parseColor("#2DD4BF");
-    static int ACC2 = Color.parseColor("#6366F1");
-    static int OK = Color.parseColor("#4ADE80");
-    static int BAD = Color.parseColor("#F87171");
-    static int FIELD = Color.parseColor("#0E1426");
-
     static final String[] URLS = {
         "https://aistudio.google.com/apikey", "https://console.anthropic.com/settings/keys",
         "https://platform.openai.com/api-keys", "https://openrouter.ai/keys", "https://console.groq.com/keys",
@@ -76,33 +62,26 @@ static final String NL = Prefs.NL;
         {"מגבלה 40", "מנהל בלבד: מקסימום שאלות לשעה לכל מספר."},
         {"סטטוס", "מנהל בלבד: סיכום ההגדרות."}};
 
-    static final String HELP_SWITCH = "כשהמתג כבוי האפליקציה לא עונה לאף הודעה. כשהוא דולק היא עונה להודעות ממספרים מורשים (שמתחילות בתחילית אם הוגדרה).";
-    static final String HELP_NUMBERS = "מי מורשה לשאול את ה-AI. מספר אחד בכל שורה. המספר הראשון הוא המנהל ורק הוא יכול לשנות הגדרות ב-SMS." + NL + NL + "כשמוסיפים מספר חדש ושומרים, הוא מקבל הודעה אוטומטית שהוא נוסף עם הוראות. המנהל מקבל את כל הפקודות." + NL + NL + "הודעה ממספר שלא ברשימה מתעלמת לחלוטין.";
-    static final String HELP_ALL = "במקום לענות רק לרשימה, עונה לכל מי ששולח. יקר ומסוכן כי כל תשובה עולה כסף. לא מומלץ.";
-    static final String HELP_LIMIT = "כמה שאלות מותר לכל מספר בשעה. 0 = בלי הגבלה. מגן מעלות גבוהה.";
-    static final String HELP_PREFIX = "תו או מילה שחייבים להופיע בתחילת ההודעה כדי שהיא תיענה, למשל נקודה (.)." + NL + NL + "הודעה בלי התחילית לא נענית, וגם לא מושתקת ולא נמחקת, אז אפשר לשוחח רגיל עם אותו מספר." + NL + NL + "התחילית חובה אם רוצים מצב שקט.";
-    static final String HELP_QUIET = "מסתיר את ההתראה ומנסה למחוק הודעה שמגיעה ממספר רשום וגם מתחילה בתחילית. הודעה בלי תחילית נשארת רגילה לגמרי." + NL + NL + "חובה להגדיר תחילית." + NL + "חובה לאשר 'גישה להתראות' (בלשונית הבית)." + NL + NL + "מחיקה אמיתית אפשרית רק אם האפליקציה היא אפליקציית ה-SMS הראשית של הטלפון. בלי זה אנדרואיד חוסם מחיקה, וההודעה תישאר בתיבה אבל בלי התראה.";
-    static final String HELP_KEYS = "כל ספק AI דורש מפתח אישי. מספיק מפתח אחד (מומלץ Gemini, חינמי). לחצו 'הנפק מפתח' כדי לפתוח את האתר, התחברו, צרו מפתח, העתיקו והדביקו כאן. המפתח נשמר רק בטלפון הזה.";
-    static final String HELP_MODEL = "המודל שיענה כשלא נבחר אחר. כל מספר יכול לבחור מודל משלו בהודעה 'מודל 5', וזה משפיע רק עליו. חייב להיות מפתח לספק של המודל.";
-    static final String HELP_CMDS = "לחצו על פקודה כדי להעתיק, ואז שלחו אותה כהודעה לטלפון. פקודות מנהל עובדות רק מהמספר הראשון, השאר עובדות לכל המורשים.";
-    static final String HELP_LOG = "הפעולות האחרונות: הודעות שהתקבלו, תשובות ושגיאות. כאן מגלים מה הבעיה אם אין מענה.";
+    static final int BG = 0xFF101214, SURF = 0xFF202326, EDGE = 0xFF282C30, LINE = 0xFF34383C, BLUE = 0xFF1599EE,
+            MUTED = 0xFFAEB4BB, WHITE = 0xFFF3F4F5, GREEN = 0xFF4BD878, LBLUE = 0xFF4BA8F5, GOLD = 0xFFE8B72E, RED = 0xFFF87171;
+    static final String[] SHORT = {"Gemini", "Claude", "OpenAI", "OpenRouter", "Groq", "Cerebras", "Mistral", "DeepSeek", "xAI Grok"};
+    static final boolean[] PFREE = {true, false, false, true, true, false, false, true, false};
+    static final int[] PCOL = {0xFF4285F4, 0xFFD97757, 0xFF10A37F, 0xFF6366F1, 0xFFF55036, 0xFFE8742B, 0xFFFA520F, 0xFF4D6BFE, 0xFF5A6068};
+    static final String[] TITLES = {"SMS AI", "מספרים מורשים", "ספקי AI", "הגדרות מודלים", "פקודות מהירות ועזרה"};
+    static final int[] DEF_ORDER = {6, 3, 4, 9, 5, 1, 2, 7, 8, 10, 11, 12, 13, 14};
 
-    EditText numbers, prefix, limit;
-    EditText[] keys = new EditText[Models.PROVIDERS.length];
-    CheckBox all, quiet, showKeys;
-    Spinner model;
-    Switch sw;
-    TextView log, count, stateTxt;
-    TextView[] st = new TextView[6];
-    LinearLayout[] pages = new LinearLayout[4];
-    ScrollView[] scrolls = new ScrollView[4];
-    TextView[] tabs = new TextView[4];
-    LinearLayout cur;
-    boolean ready = false;
+    LinearLayout content, bottom;
+    ScrollView scroll;
+    TextView title, leftBtn, rightBtn;
+    LinearLayout[] navItems = new LinearLayout[4];
+    TextView[] navIco = new TextView[4];
+    TextView[] navTxt = new TextView[4];
+    int page = 0;
+    float dens;
 
-    int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+    int dp(float v) { return (int) (v * dens + 0.5f); }
 
-    GradientDrawable box(int fill, int stroke, int r) {
+    GradientDrawable box(int fill, int stroke, float r) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(fill);
         g.setCornerRadius(dp(r));
@@ -110,152 +89,200 @@ static final String NL = Prefs.NL;
         return g;
     }
 
-    GradientDrawable grad(int a, int b, int r) {
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{a, b});
-        g.setCornerRadius(dp(r));
-        return g;
+    TextView tv(String t, float sp, int color, boolean bold) {
+        TextView v = new TextView(this);
+        v.setText(t);
+        v.setTextSize(sp);
+        v.setTextColor(color);
+        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        return v;
     }
 
-    TextView tv(String t, int sp, boolean bold, int color) {
-        TextView x = new TextView(this);
-        x.setText(t);
-        x.setTextSize(sp);
-        x.setTextColor(color);
-        if (bold) x.setTypeface(null, Typeface.BOLD);
-        return x;
-    }
-
-    void info(String title, String msg) {
-        new AlertDialog.Builder(this).setTitle(title).setMessage(msg).setPositiveButton("הבנתי", null).show();
-    }
-
-    TextView helpBtn(final String title, final String msg) {
-        TextView b = tv("?", 12, true, ACC);
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(box(Color.TRANSPARENT, ACC, 24));
-        b.setContentDescription("הסבר: " + title);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(26), dp(26));
-        p.setMargins(dp(8), 0, 0, 0);
-        b.setLayoutParams(p);
-        b.setOnClickListener(v -> info(title, msg));
-        return b;
-    }
-
-    LinearLayout row() {
-        LinearLayout r = new LinearLayout(this);
-        r.setOrientation(LinearLayout.HORIZONTAL);
-        r.setGravity(Gravity.CENTER_VERTICAL);
-        return r;
-    }
-
-    LinearLayout card(String title, String sub, String msg) {
+    LinearLayout vert() {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
-        l.setBackgroundColor(Color.TRANSPARENT);
-        l.setPadding(dp(18), dp(16), dp(18), dp(18));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(dp(14), dp(14), dp(14), 0);
-        cur.addView(l, p);
-        LinearLayout r = row();
-        r.addView(tv(title, 15, true, ACC), new LinearLayout.LayoutParams(0, -2, 1f));
-        if (msg != null) r.addView(helpBtn(title, msg));
-        l.addView(r);
-        if (sub != null) {
-            TextView s = tv(sub, 15, false, MUTED);
-            s.setPadding(0, dp(6), 0, dp(2));
-            l.addView(s);
-        }
         return l;
     }
 
-    void label(LinearLayout parent, String t, String msg) {
-        LinearLayout r = row();
-        r.setPadding(0, dp(14), 0, dp(2));
-        r.addView(tv(t, 17, true, TXT), new LinearLayout.LayoutParams(0, -2, 1f));
-        if (msg != null) r.addView(helpBtn(t, msg));
-        parent.addView(r);
+    LinearLayout horiz() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        return l;
     }
 
-    void note(LinearLayout parent, String t) {
-        TextView x = tv(t, 15, false, MUTED);
-        x.setPadding(0, dp(6), 0, dp(4));
-        parent.addView(x);
+    LinearLayout.LayoutParams lp(int w, int h) { return new LinearLayout.LayoutParams(w, h); }
+
+    LinearLayout.LayoutParams lpm(int w, int h, int l, int t, int r, int b) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
+        p.setMargins(dp(l), dp(t), dp(r), dp(b));
+        return p;
     }
 
-    EditText field(LinearLayout parent, String hint, boolean multi) {
-        EditText e = new EditText(this);
-        e.setHint(hint);
-        e.setHintTextColor(Color.parseColor("#6B7693"));
-        e.setTextSize(17);
-        e.setTextColor(TXT);
-        e.setMinHeight(dp(52));
-        e.setBackground(box(FIELD, EDGE, 14));
-        e.setPadding(dp(14), dp(10), dp(14), dp(10));
-        if (multi) { e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE); e.setMinLines(3); e.setGravity(Gravity.TOP | Gravity.START); }
-        else { e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS); e.setSingleLine(true); }
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(0, dp(6), 0, dp(2));
-        parent.addView(e, p);
-        return e;
-    }
-
-    Button btn(LinearLayout parent, String t, boolean solid, View.OnClickListener l) {
-        Button b = new Button(this);
-        b.setText(t);
-        b.setAllCaps(false);
-        b.setTextSize(17);
-        b.setTypeface(null, Typeface.BOLD);
-        b.setTextColor(solid ? Color.parseColor("#06201C") : ACC);
-        b.setBackground(solid ? grad(ACC, Color.parseColor("#5EEAD4"), 26) : box(Color.TRANSPARENT, ACC, 26));
-        b.setStateListAnimator(null);
-        b.setOnClickListener(l);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(54));
-        p.setMargins(0, dp(10), 0, 0);
-        parent.addView(b, p);
-        return b;
-    }
-
-    CheckBox check(LinearLayout parent, String t, String msg) {
-        LinearLayout r = row();
-        r.setPadding(0, dp(10), 0, 0);
-        CheckBox c = new CheckBox(this);
-        c.setText(t);
-        c.setTextSize(17);
-        c.setTextColor(TXT);
-        c.setMinHeight(dp(48));
-        c.setButtonTintList(ColorStateList.valueOf(ACC));
-        r.addView(c, new LinearLayout.LayoutParams(0, -2, 1f));
-        if (msg != null) r.addView(helpBtn(t, msg));
-        parent.addView(r);
+    LinearLayout card(float pad) {
+        LinearLayout c = horiz();
+        c.setBackground(box(SURF, EDGE, 12));
+        c.setPadding(dp(pad), dp(pad), dp(pad), dp(pad));
         return c;
     }
 
-    TextView status(LinearLayout parent, String btnText, final Runnable action, String title, String msg) {
-        LinearLayout r = row();
-        r.setPadding(0, dp(10), 0, 0);
-        TextView t = tv("", 17, true, TXT);
-        r.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView b = tv(btnText, 15, true, Color.parseColor("#06201C"));
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(grad(ACC, Color.parseColor("#5EEAD4"), 20));
-        b.setPadding(dp(16), 0, dp(16), 0);
-        b.setOnClickListener(v -> action.run());
-        r.addView(b, new LinearLayout.LayoutParams(-2, dp(40)));
-        r.addView(helpBtn(title, msg));
-        parent.addView(r);
-        return t;
+    TextView pill(String t, int bg, int fg, float sp) {
+        TextView v = tv(t, sp, fg, false);
+        v.setBackground(box(bg, 0, 12));
+        v.setPadding(dp(9), dp(3), dp(9), dp(3));
+        v.setGravity(Gravity.CENTER);
+        v.setSingleLine(true);
+        return v;
     }
 
-    void open(String url) {
-        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
-        catch (Exception e) { Toast.makeText(this, url, Toast.LENGTH_LONG).show(); }
+    void add(LinearLayout p, View v, int l, int t, int r, int b) { p.addView(v, lpm(-1, -2, l, t, r, b)); }
+
+    void divider(LinearLayout p) {
+        View d = new View(this);
+        d.setBackgroundColor(LINE);
+        p.addView(d, lp(-1, dp(1)));
     }
 
-    void copy(String s) {
-        ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("cmd", s));
-        Toast.makeText(this, "הועתק", Toast.LENGTH_SHORT).show();
+    void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+
+    AlertDialog.Builder dlg() { return new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert); }
+
+    // ---------- custom views ----------
+    static class Sw extends View {
+        boolean on;
+        Runnable change;
+        float d;
+        Sw(Context c, boolean on, Runnable ch) {
+            super(c);
+            this.on = on;
+            this.change = ch;
+            d = c.getResources().getDisplayMetrics().density;
+            setOnClickListener(v -> { this.on = !this.on; invalidate(); if (change != null) change.run(); });
+        }
+        @Override protected void onMeasure(int w, int h) { setMeasuredDimension((int) (42 * d), (int) (24 * d)); }
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            p.setColor(on ? 0xFF1599EE : 0xFF3B3F43);
+            c.drawRoundRect(0, 0, 42 * d, 24 * d, 12 * d, 12 * d, p);
+            p.setColor(0xFFFFFFFF);
+            float cx = on ? 12 * d : 30 * d;
+            c.drawCircle(cx, 12 * d, 9 * d, p);
+        }
     }
 
+    static class Robot extends View {
+        float d;
+        Robot(Context c) { super(c); d = c.getResources().getDisplayMetrics().density; }
+        @Override protected void onMeasure(int w, int h) { setMeasuredDimension((int) (74 * d), (int) (70 * d)); }
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            float s = d * 0.85f;
+            float ox = (74 * d - 80 * s) / 2f, oy = 0;
+            c.translate(ox, oy);
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(3 * s);
+            p.setColor(0xFF168FE0);
+            c.drawLine(40 * s, 8 * s, 40 * s, 15 * s, p);
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            c.drawCircle(40 * s, 6 * s, 4 * s, p);
+            p.setColor(0xFFD8EAF5);
+            c.drawRoundRect(4 * s, 40 * s, 14 * s, 58 * s, 5 * s, 5 * s, p);
+            c.drawRoundRect(66 * s, 40 * s, 76 * s, 58 * s, 5 * s, 5 * s, p);
+            p.setColor(0xFF8AA8BD);
+            c.drawRoundRect(22 * s, 68 * s, 28 * s, 78 * s, 3 * s, 3 * s, p);
+            c.drawRoundRect(52 * s, 68 * s, 58 * s, 78 * s, 3 * s, 3 * s, p);
+            p.setColor(0xFF8AA8BD);
+            c.drawRoundRect(13 * s, 20 * s, 67 * s, 68 * s, 15 * s, 15 * s, p);
+            p.setColor(0xFFE8F4FB);
+            c.drawRoundRect(14.5f * s, 21.5f * s, 65.5f * s, 66.5f * s, 14 * s, 14 * s, p);
+            p.setColor(0xFF173B56);
+            c.drawRoundRect(18 * s, 27 * s, 62 * s, 55 * s, 10 * s, 10 * s, p);
+            p.setColor(0xFF25AAFF);
+            c.drawCircle(30 * s, 41 * s, 5 * s, p);
+            c.drawCircle(50 * s, 41 * s, 5 * s, p);
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(3 * s);
+            p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            p.setColor(0xFF91AEBE);
+            android.graphics.Path pa = new android.graphics.Path();
+            pa.moveTo(31 * s, 61 * s);
+            pa.quadTo(40 * s, 68 * s, 49 * s, 61 * s);
+            c.drawPath(pa, p);
+        }
+    }
+
+    // ---------- state helpers ----------
+    String dflt() { return Prefs.get(this, "model", "6").trim(); }
+
+    Models.M modelOf(String num) {
+        int k = 6;
+        try { k = Integer.parseInt(num.trim()); } catch (Exception e) { }
+        return Models.byNum(k);
+    }
+
+    Models.M numModel(String n) { return modelOf(Prefs.st(this, n, "model", dflt())); }
+
+    boolean anyKey() {
+        for (String p : Models.PROVIDERS) if (!Prefs.get(this, "key_" + p, "").trim().isEmpty()) return true;
+        return false;
+    }
+
+    List<Integer> order() {
+        List<Integer> out = new java.util.ArrayList<>();
+        for (String s : Prefs.get(this, "order", "").split(",")) {
+            try {
+                int k = Integer.parseInt(s.trim());
+                if (Models.byNum(k).n == k && !out.contains(k)) out.add(k);
+            } catch (Exception e) { }
+        }
+        for (int k : DEF_ORDER) if (!out.contains(k)) out.add(k);
+        return out;
+    }
+
+    void saveOrder(List<Integer> l) {
+        StringBuilder sb = new StringBuilder();
+        for (int k : l) { if (sb.length() > 0) sb.append(","); sb.append(k); }
+        Prefs.put(this, "order", sb.toString());
+    }
+
+    void pickModel(String title, boolean withDefault, java.util.function.Consumer<String> done) {
+        List<String> names = new java.util.ArrayList<>();
+        List<String> vals = new java.util.ArrayList<>();
+        if (withDefault) { names.add("ברירת מחדל"); vals.add(""); }
+        for (Models.M m : Models.ALL) { names.add(m.name); vals.add(String.valueOf(m.n)); }
+        dlg().setTitle(title).setItems(names.toArray(new String[0]), (d, i) -> done.accept(vals.get(i))).show();
+    }
+
+    void pickLevel(boolean withDefault, java.util.function.Consumer<String> done) {
+        List<String> names = new java.util.ArrayList<>();
+        List<String> vals = new java.util.ArrayList<>();
+        if (withDefault) { names.add("ברירת מחדל"); vals.add(""); }
+        names.add("1 - קצרה מאוד"); vals.add("1");
+        names.add("2 - מפורטת"); vals.add("2");
+        names.add("3 - מורחבת"); vals.add("3");
+        dlg().setTitle("רמת תגובה").setItems(names.toArray(new String[0]), (d, i) -> done.accept(vals.get(i))).show();
+    }
+
+    String levelName(String l) {
+        if (l.equals("1")) return "1 - קצרה מאוד";
+        if (l.equals("3")) return "3 - מורחבת";
+        return "2 - מפורטת";
+    }
+
+    void drop(LinearLayout p, String label, String value, Runnable click) {
+        LinearLayout c = card(11);
+        c.setMinimumHeight(dp(48));
+        LinearLayout t = vert();
+        if (label != null) t.addView(tv(label, 12, MUTED, false));
+        t.addView(tv(value, 13, WHITE, true));
+        c.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        c.addView(tv("⌄", 18, MUTED, false));
+        c.setOnClickListener(v -> click.run());
+        add(p, c, 0, 5, 0, 5);
+    }
+
+    // ---------- permissions / setup (kept from the first version) ----------
     boolean has(String p) { return checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
     boolean permsOk() { return has(PERMS[0]) && has(PERMS[1]) && has(PERMS[2]); }
 
@@ -270,7 +297,7 @@ static final String NL = Prefs.NL;
     }
 
     void askPerms() {
-        if (permsOk()) { Toast.makeText(this, "כל ההרשאות מאושרות", Toast.LENGTH_SHORT).show(); return; }
+        if (permsOk()) { toast("כל ההרשאות מאושרות"); return; }
         if (Prefs.flag(this, "askedperm", false)) {
             Toast.makeText(this, "אשרו בהגדרות: הרשאות, SMS וטלפון", Toast.LENGTH_LONG).show();
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
@@ -300,323 +327,460 @@ static final String NL = Prefs.NL;
         }
     }
 
-    void show(int k) {
-        for (int i = 0; i < 4; i++) {
-            scrolls[i].setVisibility(i == k ? View.VISIBLE : View.GONE);
-            tabs[i].setTextColor(i == k ? ACC : MUTED);
-            tabs[i].setBackground(i == k ? box(Color.parseColor("#1B2540"), 0, 18) : null);
-        }
+    void open(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (Exception e) { Toast.makeText(this, url, Toast.LENGTH_LONG).show(); }
+    }
+
+    void copy(String s) {
+        ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("cmd", s));
+        toast("הועתק");
     }
 
     @Override
-    protected void onCreate(Bundle b) {
-        super.onCreate(b);
-BG = org.fossify.commons.extensions.Context_stylingKt.getProperBackgroundColor(this);
-TXT = org.fossify.commons.extensions.Context_stylingKt.getProperTextColor(this);
-ACC = org.fossify.commons.extensions.Context_stylingKt.getProperPrimaryColor(this);
-ACC2 = ACC;
-CARD = Color.argb(20, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
-EDGE = Color.argb(40, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
-MUTED = Color.argb(170, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
-ONACC = (Color.red(ACC) * 299 + Color.green(ACC) * 587 + Color.blue(ACC) * 114) / 1000 > 140 ? Color.BLACK : Color.WHITE;
-OK = Color.parseColor("#2E9E5B");
-BAD = Color.parseColor("#D64545");
-FIELD = Color.TRANSPARENT;
-
-        getWindow().setStatusBarColor(BG);
-        getWindow().setNavigationBarColor(CARD);
-        LinearLayout outer = new LinearLayout(this);
-        outer.setOrientation(LinearLayout.VERTICAL);
-        outer.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        outer.setBackgroundColor(BG);
-
-        LinearLayout top = row();
-        top.setPadding(dp(20), dp(14), dp(20), dp(6));
-        LinearLayout tt = new LinearLayout(this);
-        tt.setOrientation(LinearLayout.VERTICAL);
-        tt.addView(tv("SMS AI", 22, true, TXT));
-        count = tv("", 14, false, MUTED);
-        tt.addView(count);
-        top.addView(tt, new LinearLayout.LayoutParams(0, -2, 1f));
-        outer.addView(top);
-
-        FrameLayout frame = new FrameLayout(this);
-        outer.addView(frame, new LinearLayout.LayoutParams(-1, 0, 1f));
-        for (int i = 0; i < 4; i++) {
-            scrolls[i] = new ScrollView(this);
-            pages[i] = new LinearLayout(this);
-            pages[i].setOrientation(LinearLayout.VERTICAL);
-            pages[i].setPadding(0, 0, 0, dp(100));
-            scrolls[i].addView(pages[i]);
-            frame.addView(scrolls[i], new FrameLayout.LayoutParams(-1, -1));
-        }
-
-        cur = pages[0];
-        LinearLayout hero = new LinearLayout(this);
-        hero.setOrientation(LinearLayout.VERTICAL);
-        hero.setBackground(grad(Color.parseColor("#0F766E"), ACC2, 24));
-        hero.setPadding(dp(20), dp(18), dp(20), dp(18));
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
-        hp.setMargins(dp(14), dp(8), dp(14), 0);
-        cur.addView(hero, hp);
-        stateTxt = tv("", 22, true, TXT);
-        hero.addView(stateTxt);
-        hero.addView(tv("מענה אוטומטי להודעות SMS באמצעות AI", 15, false, Color.parseColor("#E0F2FE")));
-        sw = new Switch(this);
-        sw.setText("מענה אוטומטי");
-        sw.setTextColor(TXT);
-        sw.setTextSize(18);
-        sw.setMinHeight(dp(52));
-        sw.setOnCheckedChangeListener((v, on) -> { if (ready) Prefs.setFlag(SmsAiActivity.this, "enabled", on); stateTxt.setText(on ? "פעיל" : "כבוי"); });
-        LinearLayout sr = row();
-        sr.addView(sw, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView hq = helpBtn("מענה אוטומטי", HELP_SWITCH);
-        hq.setTextColor(ACC);
-        hq.setBackground(box(Color.TRANSPARENT, ACC, 24));
-        sr.addView(hq);
-        hero.addView(sr);
-
-        LinearLayout c1 = card("מה עוד חסר", "ירוק = מוכן. אדום = חסר, והכפתור מטפל בזה.", "רשימת בדיקה שמראה מה עוד צריך כדי שהכל יעבוד.");
-        st[0] = status(c1, "אשר", () -> askPerms(), "הרשאות SMS וטלפון", "נדרשות כדי לקבל ולשלוח הודעות. בסמסונג חובה. אם ההרשאה אפורה: הגדרות האפליקציה, שלוש נקודות, אפשר הגדרות מוגבלות.");
-        st[1] = status(c1, "הדבק", () -> { show(2); keys[0].requestFocus(); }, "מפתח AI", "בלי מפתח אי אפשר לענות. הדביקו לפחות מפתח אחד בלשונית AI.");
-        st[2] = status(c1, "הוסף", () -> { show(1); numbers.requestFocus(); }, "מספר מורשה", "בלי מספר מורשה האפליקציה לא עונה לאף אחד.");
-        st[3] = status(c1, "בטל", () -> askBattery(), "חיסכון בסוללה", "אם הטלפון מחסל אפליקציות ברקע, המענה נעצר. אשרו שהאפליקציה לא תיחסם.");
-        st[4] = new TextView(this);
-        st[5] = new TextView(this);
-
-        LinearLayout c7 = card("בדיקות", null, "כלים לוודא שהכל עובד.");
-        btn(c7, "בדיקת AI", true, v -> { save(); test(); });
-        btn(c7, "שלח למנהל את רשימת הפקודות", false, v -> sendHelp());
-        btn(c7, "אבחון הודעות", false, v -> diag());
-
-        cur = pages[1];
-        LinearLayout c2 = card("מי מורשה", "מספר בכל שורה. הראשון הוא המנהל.", HELP_NUMBERS);
-        numbers = field(c2, "0501234567", true);
-        all = check(c2, "להשיב לכל מי ששולח (לא מומלץ)", HELP_ALL);
-        label(c2, "מגבלת שאלות לשעה לכל מספר", HELP_LIMIT);
-        limit = field(c2, "40", false);
-        limit.setInputType(InputType.TYPE_CLASS_NUMBER);
-
-        LinearLayout c3 = card("תחילית ומצב שקט", "רק הודעה שמתחילה בתחילית נענית ומושתקת. בלי תחילית לא נוגעים בהודעה.", HELP_PREFIX);
-        label(c3, "תחילית הפעלה", HELP_PREFIX);
-        prefix = field(c3, ".", false);
-        quiet = check(c3, "מצב שקט: להסתיר התראה ולמחוק הודעות עם תחילית", HELP_QUIET);
-        note(c3, "פועל רק כשיש תחילית.");
-
-        cur = pages[2];
-        LinearLayout c5 = card("מפתחות AI", "מספיק ספק אחד. לחצו הנפק מפתח, התחברו, העתיקו והדביקו.", HELP_KEYS);
-        for (int i = 0; i < keys.length; i++) {
-            LinearLayout r = row();
-            r.setPadding(0, dp(14), 0, 0);
-            r.addView(tv(Models.PNAMES[i], 17, true, TXT), new LinearLayout.LayoutParams(0, -2, 1f));
-            if (FREE[i]) {
-                TextView fr = tv("חינם", 12, true, Color.parseColor("#052E16"));
-                fr.setGravity(Gravity.CENTER);
-                fr.setBackground(box(OK, 0, 10));
-                fr.setPadding(dp(8), dp(2), dp(8), dp(2));
-                LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-2, -2);
-                fp.setMargins(dp(6), 0, dp(6), 0);
-                r.addView(fr, fp);
-            }
-            final String url = URLS[i];
-            TextView lk = tv("הנפק מפתח", 14, true, ACC);
-            lk.setGravity(Gravity.CENTER);
-            lk.setBackground(box(Color.TRANSPARENT, ACC, 20));
-            lk.setPadding(dp(14), 0, dp(14), 0);
-            lk.setOnClickListener(v -> open(url));
-            r.addView(lk, new LinearLayout.LayoutParams(-2, dp(40)));
-            c5.addView(r);
-            keys[i] = field(c5, "הדבק מפתח כאן", false);
-        }
-        showKeys = check(c5, "הצג מפתחות", "כברירת מחדל המפתחות מוסתרים כדי שלא יראו בצילום מסך.");
-        showKeys.setOnCheckedChangeListener((v, on) -> hideKeys(!on));
-        hideKeys(true);
-        label(c5, "מודל ברירת מחדל", HELP_MODEL);
-        model = new Spinner(this);
-        String[] names = new String[Models.ALL.length];
-        for (int i = 0; i < names.length; i++) names[i] = Models.ALL[i].n + " - " + Models.ALL[i].name;
-        model.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, names) {
-            @Override
-            public View getView(int pos, View cv, ViewGroup parent) {
-                TextView t = (TextView) super.getView(pos, cv, parent);
-                t.setTextColor(TXT);
-                t.setTextSize(17);
-                return t;
-            }
-        });
-        model.setBackground(box(FIELD, EDGE, 14));
-        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(-1, dp(54));
-        mp.setMargins(0, dp(6), 0, 0);
-        c5.addView(model, mp);
-
-        cur = pages[3];
-        LinearLayout c6 = card("פקודות", "לחצו להעתקה ושלחו כהודעה.", HELP_CMDS);
-        for (String[] cmd : CMDS) {
-            final String cc = cmd[0];
-            LinearLayout r = new LinearLayout(this);
-            r.setOrientation(LinearLayout.VERTICAL);
-            r.setBackground(box(FIELD, EDGE, 14));
-            r.setPadding(dp(14), dp(10), dp(14), dp(10));
-            r.addView(tv(cc, 17, true, ACC));
-            r.addView(tv(cmd[1], 14, false, MUTED));
-            r.setOnClickListener(v -> copy(cc));
-            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
-            rp.setMargins(0, dp(8), 0, 0);
-            c6.addView(r, rp);
-        }
-        LinearLayout c8 = card("יומן", null, HELP_LOG);
-        log = tv("", 14, false, TXT);
-        log.setTextIsSelectable(true);
-        log.setPadding(0, dp(8), 0, 0);
-        c8.addView(log);
-        btn(c8, "רענון", false, v -> refresh());
-        btn(c8, "נקה יומן", false, v -> { Prefs.put(this, "log", ""); refresh(); });
-
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setBackgroundColor(CARD);
-        bar.setPadding(dp(6), dp(6), dp(6), dp(6));
-        String[] tn = {"בית", "מורשים", "AI", "עוד"};
-        String[] ti = {"🏠", "👥", "🔑", "⚡"};
-        for (int i = 0; i < 4; i++) {
-            final int k = i;
-            tabs[i] = tv(tn[i], 14, true, MUTED);
-            tabs[i].setGravity(Gravity.CENTER);
-            tabs[i].setContentDescription(tn[i]);
-            tabs[i].setOnClickListener(v -> show(k));
-            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(dp(96), dp(48));
-            tp.setMargins(dp(3), 0, dp(3), 0);
-            bar.addView(tabs[i], tp);
-        }
-        LinearLayout saveRow = new LinearLayout(this);
-        saveRow.setOrientation(LinearLayout.VERTICAL);
-        saveRow.setBackgroundColor(CARD);
-        saveRow.setPadding(dp(14), dp(2), dp(14), 0);
-        btn(saveRow, "שמירה", true, v -> { save(); Toast.makeText(this, "נשמר", Toast.LENGTH_SHORT).show(); });
-        outer.addView(saveRow, new LinearLayout.LayoutParams(-1, -2));
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        hs.setBackgroundColor(BG);
-        hs.addView(bar);
-        outer.addView(hs, new LinearLayout.LayoutParams(-1, -2));
-
-        outer.setOnApplyWindowInsetsListener((v, ins) -> { v.setPadding(0, ins.getSystemWindowInsetTop(), 0, ins.getSystemWindowInsetBottom()); return ins; });
-        setContentView(outer);
-        show(0);
-        load();
-        ready = true;
-    }
-
-    void hideKeys(boolean hide) {
-        for (EditText k : keys) {
-            k.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | (hide ? InputType.TYPE_TEXT_VARIATION_PASSWORD : InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD));
-            k.setSingleLine(true);
-        }
-    }
-
-    void load() {
-        numbers.setText(Prefs.get(this, "numbers", ""));
-        prefix.setText(Prefs.get(this, "prefix", ""));
-        limit.setText(Prefs.get(this, "limit", "40"));
-        all.setChecked(Prefs.flag(this, "all", false));
-        quiet.setChecked(Prefs.flag(this, "quiet", false));
-        sw.setChecked(Prefs.flag(this, "enabled", true));
-        stateTxt.setText(sw.isChecked() ? "פעיל" : "כבוי");
-        int k = 6;
-        try { k = Integer.parseInt(Prefs.get(this, "model", "6").trim()); } catch (Exception e) { }
-        model.setSelection(Math.max(0, Math.min(Models.ALL.length - 1, k - 1)));
-        for (int i = 0; i < keys.length; i++) keys[i].setText(Prefs.get(this, "key_" + Models.PROVIDERS[i], ""));
-        refresh();
-    }
-
-    void mark(TextView t, boolean ok, String label) {
-        t.setText((ok ? "✔  " : "✖  ") + label);
-        t.setTextColor(ok ? OK : BAD);
-    }
-
-    void refresh() {
-        boolean anyKey = false;
-        for (String p : Models.PROVIDERS) if (!Prefs.get(this, "key_" + p, "").trim().isEmpty()) anyKey = true;
-        mark(st[0], permsOk(), "הרשאות SMS וטלפון");
-        mark(st[1], anyKey, "מפתח AI");
-        mark(st[2], !Prefs.numbers(this).isEmpty(), "מספר מורשה");
-        mark(st[3], battery(), "חיסכון בסוללה");
-        mark(st[4], notifAccess(), "גישה להתראות (למצב שקט)");
-        mark(st[5], Engine.isDefault(this), "SMS ראשית (אופציונלי)");
-        count.setText("נענו עד עכשיו: " + Prefs.get(this, "count", "0"));
-        String lg = Prefs.get(this, "log", "");
-        log.setText(lg.isEmpty() ? "אין עדיין פעילות" : lg);
-    }
-
-    void save() {
-        Prefs.put(this, "numbers", numbers.getText().toString());
-        Prefs.put(this, "prefix", prefix.getText().toString());
-        Prefs.put(this, "limit", limit.getText().toString().trim().isEmpty() ? "40" : limit.getText().toString().trim());
-        Prefs.put(this, "model", String.valueOf(model.getSelectedItemPosition() + 1));
-        Prefs.setFlag(this, "all", all.isChecked());
-        if (quiet.isChecked() && prefix.getText().toString().trim().isEmpty()) {
-            quiet.setChecked(false);
-            Toast.makeText(this, "מצב שקט דורש תחילית. הוא כובה.", Toast.LENGTH_LONG).show();
-        }
-        Prefs.setFlag(this, "quiet", quiet.isChecked());
-        for (int i = 0; i < keys.length; i++) Prefs.put(this, "key_" + Models.PROVIDERS[i], keys[i].getText().toString().trim());
-        if (has(Manifest.permission.SEND_SMS)) Engine.welcomeNew(this);
-    }
-
-    void diag() {
-        StringBuilder sb = new StringBuilder();
-        try {
-            android.database.Cursor c = getContentResolver().query(Telephony.Sms.CONTENT_URI, new String[]{"thread_id", "address", "count(*)"}, "1=1) GROUP BY (thread_id", null, "count(*) DESC LIMIT 12");
-            int total = 0;
-            if (c != null) {
-                while (c.moveToNext()) {
-                    sb.append(c.getString(1)).append(" (שיחה ").append(c.getLong(0)).append("): ").append(c.getInt(2)).append(NL);
-                    total += c.getInt(2);
-                }
-                c.close();
-            }
-            sb.append(NL).append("אפליקציית SMS ראשית: ").append(Engine.isDefault(this) ? "כן" : "לא");
-        } catch (Throwable e) {
-            sb.append("שגיאה: ").append(e.getMessage());
-        }
-        info("אבחון הודעות", sb.toString());
-    }
-
-    void sendHelp() {
-        save();
-        List<String> l = Prefs.numbers(this);
-        if (l.isEmpty()) { Toast.makeText(this, "אין מספר מנהל", Toast.LENGTH_SHORT).show(); return; }
-        final String to = l.get(0);
-        new Thread(() -> {
-            String r;
-            try { Engine.sendSms(SmsAiActivity.this, to, Engine.welcome(SmsAiActivity.this, to)); r = "נשלחה הודעה ל-" + to; }
-            catch (Throwable e) { r = "שגיאה: " + e.getMessage(); }
-            final String out = r;
-            runOnUiThread(() -> Toast.makeText(SmsAiActivity.this, out, Toast.LENGTH_LONG).show());
-        }).start();
-    }
-
-    void test() {
-        final Models.M m = Models.byNum(model.getSelectedItemPosition() + 1);
-        Toast.makeText(this, "בודק " + m.name + "...", Toast.LENGTH_SHORT).show();
-        new Thread(() -> {
-            String r;
-            try { r = "הצליח! תשובה: " + Ai.ask(SmsAiActivity.this, m, "ענה בעברית במילה אחת", "אמור שלום"); }
-            catch (Exception e) { r = "נכשל: " + e.getMessage(); }
-            final String out = r;
-            runOnUiThread(() -> info("תוצאת הבדיקה", out));
-        }).start();
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        show(page);
     }
 
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
-        refresh();
+        show(page);
     }
 
     @Override
-    protected void onResume() { super.onResume(); if (ready) load(); }
+    protected void onResume() {
+        super.onResume();
+        if (content != null) show(page);
+    }
 
+    // ---------- shell ----------
     @Override
-    protected void onPause() { super.onPause(); if (ready) save(); }
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        dens = getResources().getDisplayMetrics().density;
+        LinearLayout outer = vert();
+        outer.setBackgroundColor(BG);
+        outer.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        outer.setOnApplyWindowInsetsListener((v, ins) -> {
+            v.setPadding(0, ins.getSystemWindowInsetTop(), 0, ins.getSystemWindowInsetBottom());
+            return ins;
+        });
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(dp(9), 0, dp(9), 0);
+        rightBtn = tv("⚙", 22, 0xFFEEEEEE, false);
+        rightBtn.setGravity(Gravity.CENTER);
+        leftBtn = tv("☰", 22, 0xFFEEEEEE, false);
+        leftBtn.setGravity(Gravity.CENTER);
+        title = tv("SMS AI", 17, WHITE, true);
+        title.setGravity(Gravity.CENTER);
+        title.setSingleLine(true);
+        top.addView(leftBtn, lp(dp(44), dp(47)));
+        top.addView(title, new LinearLayout.LayoutParams(0, dp(47), 1f));
+        top.addView(rightBtn, lp(dp(44), dp(47)));
+        leftBtn.setOnClickListener(v -> show(page == 0 ? 4 : 0));
+        rightBtn.setOnClickListener(v -> show(page == 0 ? 3 : 0));
+        outer.addView(top, lp(-1, -2));
+
+        scroll = new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        content = vert();
+        content.setPadding(dp(12), dp(5), dp(12), dp(10));
+        scroll.addView(content, new ViewGroup.LayoutParams(-1, -2));
+        outer.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        bottom = new LinearLayout(this);
+        bottom.setOrientation(LinearLayout.HORIZONTAL);
+        bottom.setGravity(Gravity.CENTER_VERTICAL);
+        bottom.setBackgroundColor(0xFF17191C);
+        String[] ic = {"◆", "◉", "✣", "•••"};
+        String[] nm = {"בית", "מורשים", "AI", "עוד"};
+        for (int i = 0; i < 4; i++) {
+            final int k = i;
+            LinearLayout it = vert();
+            it.setGravity(Gravity.CENTER);
+            navIco[i] = tv(ic[i], 19, MUTED, false);
+            navIco[i].setGravity(Gravity.CENTER);
+            navTxt[i] = tv(nm[i], 10, MUTED, false);
+            navTxt[i].setGravity(Gravity.CENTER);
+            it.addView(navIco[i], lp(-2, -2));
+            it.addView(navTxt[i], lp(-2, -2));
+            it.setOnClickListener(v -> show(k == 3 ? 4 : k == 2 ? 2 : k));
+            navItems[i] = it;
+            bottom.addView(it, new LinearLayout.LayoutParams(0, dp(55), 1f));
+        }
+        outer.addView(bottom, lp(-1, dp(57)));
+        setContentView(outer);
+        show(0);
+    }
+
+    void show(int k) {
+        page = k;
+        content.removeAllViews();
+        title.setText(TITLES[k]);
+        leftBtn.setText(k == 0 ? "☰" : "‹");
+        rightBtn.setText(k == 0 ? "⚙" : "→");
+        int act = k == 0 ? 0 : k == 1 ? 1 : k == 2 ? 2 : 3;
+        for (int i = 0; i < 4; i++) {
+            int c = i == act ? 0xFF159CF4 : 0xFFB7BDC3;
+            navIco[i].setTextColor(c);
+            navTxt[i].setTextColor(c);
+        }
+        if (k == 0) home();
+        else if (k == 1) authorized();
+        else if (k == 2) providers();
+        else if (k == 3) models();
+        else more();
+        scroll.scrollTo(0, 0);
+    }
+
+    // ---------- pages ----------
+    void home() {
+        LinearLayout hero = card(11);
+        hero.setMinimumHeight(dp(88));
+        hero.addView(new Robot(this), lp(dp(74), dp(70)));
+        LinearLayout cp = vert();
+        cp.setPadding(dp(10), 0, 0, 0);
+        cp.addView(tv("תגובה חכמה AI", 15, WHITE, true));
+        TextView sub = tv("ענה אוטומטית להודעות SMS\nבעזרת בינה מלאכותית", 11, 0xFFC5C9CD, false);
+        sub.setPadding(0, dp(6), 0, 0);
+        cp.addView(sub);
+        hero.addView(cp, new LinearLayout.LayoutParams(0, -2, 1f));
+        add(content, hero, 0, 0, 0, 8);
+
+        LinearLayout tg = card(11);
+        tg.setMinimumHeight(dp(45));
+        tg.addView(tv("הפעלה אוטומטית של AI", 14, WHITE, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        final Sw s1 = new Sw(this, Prefs.flag(this, "enabled", true), null);
+        s1.change = () -> { Prefs.setFlag(this, "enabled", s1.on); show(0); };
+        tg.addView(s1);
+        add(content, tg, 0, 0, 0, 8);
+
+        LinearLayout lab = horiz();
+        lab.setPadding(dp(4), 0, dp(4), 0);
+        lab.addView(tv("▣", 17, LBLUE, false));
+        TextView lt = tv("תחילת הודעה נדרשת", 13, WHITE, false);
+        lt.setPadding(dp(8), 0, 0, 0);
+        lab.addView(lt);
+        add(content, lab, 0, 12, 0, 7);
+        EditText pre = new EditText(this);
+        pre.setSingleLine(true);
+        pre.setText(Prefs.get(this, "prefix", ""));
+        pre.setHint("למשל נקודה .");
+        pre.setHintTextColor(0xFF6E757B);
+        pre.setTextColor(WHITE);
+        pre.setTextSize(13);
+        pre.setBackground(box(0xFF191B1E, 0xFF3B3F43, 8));
+        pre.setPadding(dp(10), dp(8), dp(10), dp(8));
+        pre.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        pre.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
+            public void onTextChanged(CharSequence a, int b, int c, int d) { }
+            public void afterTextChanged(android.text.Editable e) { Prefs.put(SmsAiActivity.this, "prefix", e.toString().trim()); }
+        });
+        add(content, pre, 0, 0, 0, 4);
+
+        LinearLayout q = horiz();
+        q.setMinimumHeight(dp(54));
+        q.setPadding(dp(9), dp(10), dp(9), dp(10));
+        LinearLayout qt = vert();
+        qt.addView(tv("☾   מצב שקט", 13, WHITE, false));
+        qt.addView(tv("הודעות עם התחילית לא יוצגו בהתראות", 10, 0xFFA8AFB6, false));
+        q.addView(qt, new LinearLayout.LayoutParams(0, -2, 1f));
+        final Sw s2 = new Sw(this, Prefs.flag(this, "quiet", false), null);
+        s2.change = () -> {
+            if (s2.on && Prefs.get(this, "prefix", "").trim().isEmpty()) {
+                s2.on = false; s2.invalidate();
+                toast("קודם הגדר תחילית");
+                return;
+            }
+            Prefs.setFlag(this, "quiet", s2.on);
+            if (s2.on && !notifAccess()) {
+                toast("אשר גישה להתראות עבור האפליקציה");
+                try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")); } catch (Exception e) { }
+            }
+        };
+        q.addView(s2);
+        content.addView(q, lp(-1, -2));
+        divider(content);
+
+        final String[] stt = connStatus();
+        LinearLayout cn = horiz();
+        cn.setMinimumHeight(dp(54));
+        cn.setPadding(dp(9), dp(10), dp(9), dp(10));
+        LinearLayout ct = vert();
+        ct.addView(tv("●   מצב חיבור", 13, WHITE, false));
+        ct.addView(tv(stt[0], 10, stt[1].equals("1") ? GREEN : GOLD, false));
+        cn.addView(ct, new LinearLayout.LayoutParams(0, -2, 1f));
+        cn.addView(tv("●", 14, stt[1].equals("1") ? GREEN : GOLD, false));
+        cn.setOnClickListener(v -> fixConn());
+        content.addView(cn, lp(-1, -2));
+        divider(content);
+
+        LinearLayout cc = horiz();
+        cc.setMinimumHeight(dp(54));
+        cc.setPadding(dp(9), dp(10), dp(9), dp(10));
+        cc.addView(tv("▥   ספירת תגובות", 13, WHITE, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        cc.addView(tv(Prefs.get(this, "count", "0"), 17, 0xFF46A9F7, true));
+        content.addView(cc, lp(-1, -2));
+        divider(content);
+
+        add(content, logCard(false), 0, 12, 0, 0);
+    }
+
+    String[] connStatus() {
+        if (!Prefs.flag(this, "enabled", true)) return new String[]{"כבוי - ההפעלה האוטומטית מושבתת", "0"};
+        if (!permsOk()) return new String[]{"חסרות הרשאות SMS - לחץ לאישור", "0"};
+        if (!Engine.isDefault(this)) return new String[]{"לא אפליקציית ה-SMS הראשית - לחץ להגדרה", "0"};
+        if (!anyKey()) return new String[]{"חסר מפתח AI - לחץ להוספה", "0"};
+        return new String[]{"מחובר ומוכן", "1"};
+    }
+
+    void fixConn() {
+        if (!Prefs.flag(this, "enabled", true)) { Prefs.setFlag(this, "enabled", true); show(0); }
+        else if (!permsOk()) askPerms();
+        else if (!Engine.isDefault(this)) askDefault();
+        else if (!anyKey()) show(2);
+        else if (!battery()) askBattery();
+        else toast("הכול מוכן");
+    }
+
+    LinearLayout logCard(boolean full) {
+        LinearLayout c = vert();
+        c.setBackground(box(SURF, EDGE, 12));
+        c.setPadding(dp(11), dp(11), dp(11), dp(11));
+        c.addView(tv(full ? "יומן פעילות אחרון" : "⌄   יומן פעילות אחרון", 12, 0xFFEEEEEE, true));
+        String[] lines = Prefs.get(this, "log", "").split("\n");
+        StringBuilder sb = new StringBuilder();
+        int n = 0;
+        for (String l : lines) {
+            if (l.trim().isEmpty()) continue;
+            if (n >= (full ? 6 : 8)) break;
+            sb.append(l.trim()).append("\n");
+            n++;
+        }
+        TextView t = tv(n == 0 ? "אין פעילות עדיין" : sb.toString().trim(), 11, 0xFFC4C8CC, false);
+        t.setLineSpacing(0, 1.4f);
+        t.setPadding(0, dp(6), 0, 0);
+        c.addView(t);
+        c.setOnLongClickListener(v -> {
+            dlg().setMessage("למחוק את היומן?").setPositiveButton("מחק", (d, i) -> { Prefs.put(this, "log", ""); show(page); }).setNegativeButton("בטל", null).show();
+            return true;
+        });
+        return c;
+    }
+
+    void authorized() {
+        TextView sh = tv("רשימת מספרים שמורשים לקבל תשובות AI", 11, 0xFFC0C5CA, false);
+        sh.setGravity(Gravity.CENTER);
+        add(content, sh, 0, 5, 0, 13);
+        final List<String> nums = Prefs.numbers(this);
+        for (int i = 0; i < nums.size(); i++) {
+            final String n = nums.get(i);
+            LinearLayout r = card(10);
+            r.setMinimumHeight(dp(55));
+            LinearLayout g = vert();
+            LinearLayout l1 = horiz();
+            l1.addView(tv(n, 13, WHITE, true));
+            if (i == 0) {
+                TextView pl = pill("מנהל", 0xFF168FE0, 0xFFFFFFFF, 10);
+                l1.addView(pl, lpm(-2, -2, 8, 0, 0, 0));
+            }
+            g.addView(l1);
+            TextView ms = tv("מודל: " + numModel(n).name, 10, 0xFFAEB5BB, false);
+            ms.setPadding(0, dp(4), 0, 0);
+            g.addView(ms);
+            r.addView(g, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView tr = tv("🗑", 17, 0xFFD4D8DC, false);
+            tr.setPadding(dp(8), dp(3), dp(8), dp(3));
+            tr.setOnClickListener(v -> dlg().setMessage("להסיר את " + n + " מהרשימה?")
+                    .setPositiveButton("הסר", (d, x) -> {
+                        List<String> l = Prefs.numbers(this);
+                        l.remove(n);
+                        Prefs.setNumbers(this, l);
+                        show(1);
+                    }).setNegativeButton("בטל", null).show());
+            r.addView(tr);
+            TextView ch = tv("›", 22, 0xFFD4D8DC, false);
+            ch.setPadding(dp(8), 0, dp(4), 0);
+            r.addView(ch);
+            r.setOnClickListener(v -> numberDialog(n));
+            add(content, r, 0, 5, 0, 5);
+        }
+        TextView ad = tv("+  הוספת מספר", 13, 0xFF4BA8F5, true);
+        ad.setGravity(Gravity.CENTER);
+        ad.setBackground(box(0, 0xFF3B3F43, 10));
+        ad.setOnClickListener(v -> addNumberDialog());
+        content.addView(ad, lpm(-1, dp(48), 0, 8, 0, 0));
+
+        TextView gh = tv("הגדרות כלליות למורשים", 12, WHITE, true);
+        gh.setGravity(Gravity.CENTER);
+        add(content, gh, 0, 26, 0, 12);
+        drop(content, "ברירת מחדל למודל", modelOf(dflt()).name, () -> pickModel("מודל ברירת מחדל", false, v -> { Prefs.put(this, "model", v); show(1); }));
+        drop(content, "רמת תגובה", levelName(Prefs.get(this, "level", "2")), () -> pickLevel(false, v -> { Prefs.put(this, "level", v); show(1); }));
+        drop(content, "מגבלת שאלות לשעה (לכל מספר)", Prefs.get(this, "limit", "40"), () -> {
+            final EditText e = new EditText(this);
+            e.setInputType(InputType.TYPE_CLASS_NUMBER);
+            e.setText(Prefs.get(this, "limit", "40"));
+            dlg().setTitle("מגבלה לשעה (0 = ללא הגבלה)").setView(e)
+                    .setPositiveButton("שמור", (d, i) -> { String t = e.getText().toString().trim(); Prefs.put(this, "limit", t.isEmpty() ? "40" : t); show(1); })
+                    .setNegativeButton("בטל", null).show();
+        });
+        LinearLayout al = card(11);
+        al.setMinimumHeight(dp(48));
+        al.addView(tv("השב גם למספרים שאינם ברשימה", 12, WHITE, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        final Sw s3 = new Sw(this, Prefs.flag(this, "all", false), null);
+        s3.change = () -> Prefs.setFlag(this, "all", s3.on);
+        al.addView(s3);
+        add(content, al, 0, 5, 0, 5);
+    }
+
+    void addNumberDialog() {
+        final EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_PHONE);
+        e.setHint("05XXXXXXXX");
+        dlg().setTitle("הוספת מספר מורשה").setView(e)
+                .setPositiveButton("הוסף", (d, i) -> {
+                    String n = Prefs.norm(e.getText().toString());
+                    if (n.length() < 9) { toast("מספר לא תקין"); return; }
+                    List<String> l = Prefs.numbers(this);
+                    if (l.contains(n)) { toast("המספר כבר ברשימה"); return; }
+                    l.add(n);
+                    Prefs.setNumbers(this, l);
+                    show(1);
+                }).setNegativeButton("בטל", null).show();
+    }
+
+    void numberDialog(final String n) {
+        String[] it = {"מודל למספר: " + numModel(n).name, "רמת תגובה: " + levelName(Prefs.st(this, n, "level", Prefs.get(this, "level", "2"))),
+                "מצב גמרא: " + (Prefs.st(this, n, "gemara", "0").equals("1") ? "דלוק" : "כבוי")};
+        dlg().setTitle(n).setItems(it, (d, i) -> {
+            if (i == 0) pickModel("מודל עבור " + n, true, v -> { Prefs.setSt(this, n, "model", v.isEmpty() ? dflt() : v); show(page); });
+            else if (i == 1) pickLevel(true, v -> { Prefs.setSt(this, n, "level", v.isEmpty() ? Prefs.get(this, "level", "2") : v); show(page); });
+            else { Prefs.setSt(this, n, "gemara", Prefs.st(this, n, "gemara", "0").equals("1") ? "0" : "1"); show(page); }
+        }).show();
+    }
+
+    void providers() {
+        TextView sh = tv("בחר ספק AI והזן מפתח API", 11, 0xFFC0C5CA, false);
+        sh.setGravity(Gravity.CENTER);
+        add(content, sh, 0, 5, 0, 13);
+        for (int i = 0; i < 9; i++) {
+            final int k = i;
+            LinearLayout r = card(10);
+            r.setMinimumHeight(dp(55));
+            r.addView(dot(SHORT[i], PCOL[i], 34), lp(dp(34), dp(34)));
+            LinearLayout nm = vert();
+            nm.setPadding(dp(9), 0, dp(6), 0);
+            LinearLayout l1 = horiz();
+            l1.addView(tv(SHORT[i], 13, WHITE, false));
+            l1.addView(PFREE[i] ? pill("חינם", 0xFF168FE0, 0xFFFFFFFF, 10) : pill("בתשלום", GOLD, 0xFF151515, 9), lpm(-2, -2, 6, 0, 0, 0));
+            nm.addView(l1);
+            boolean has = !Prefs.get(this, "key_" + Models.PROVIDERS[i], "").trim().isEmpty();
+            TextView lk = tv(has ? "מפתח הוגדר ✓  |  הנפק מפתח" : "הנפק מפתח", 10, has ? GREEN : 0xFF55AEF7, false);
+            lk.setPadding(0, dp(3), 0, dp(3));
+            lk.setOnClickListener(v -> open(URLS[k]));
+            nm.addView(lk);
+            r.addView(nm, new LinearLayout.LayoutParams(0, -2, 1f));
+            EditText e = new EditText(this);
+            e.setSingleLine(true);
+            e.setText(Prefs.get(this, "key_" + Models.PROVIDERS[i], ""));
+            e.setHint("הכנס מפתח API...");
+            e.setHintTextColor(0xFF9CA3AA);
+            e.setTextColor(WHITE);
+            e.setTextSize(10);
+            e.setGravity(Gravity.CENTER);
+            e.setBackground(box(0xFF303439, 0xFF383C40, 7));
+            e.setPadding(dp(4), dp(9), dp(4), dp(9));
+            e.addTextChangedListener(new android.text.TextWatcher() {
+                public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
+                public void onTextChanged(CharSequence a, int b, int c, int d) { }
+                public void afterTextChanged(android.text.Editable ed) { Prefs.put(SmsAiActivity.this, "key_" + Models.PROVIDERS[k], ed.toString().trim()); }
+            });
+            r.addView(e, lp(dp(100), -2));
+            add(content, r, 0, 5, 0, 5);
+        }
+    }
+
+    View dot(String label, int color, float size) {
+        TextView t = tv(label.substring(0, 1).toUpperCase(), size * 0.45f, 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(color);
+        t.setBackground(g);
+        return t;
+    }
+
+    void models() {
+        TextView h1 = tv("מודל ברירת מחדל", 12, WHITE, false);
+        add(content, h1, 5, 8, 5, 0);
+        drop(content, null, modelOf(dflt()).name, () -> pickModel("מודל ברירת מחדל", false, v -> { Prefs.put(this, "model", v); show(3); }));
+        add(content, tv("סדר עדיפות למעבר אוטומטי", 13, WHITE, true), 4, 13, 4, 4);
+        TextView hint = tv("המודל הראשון ברשימה ינסה קודם,\nאם לא יענה יעבור לשני וכן הלאה. לחיצה על שורה מזיזה אותה.", 10, 0xFFB7BDC3, false);
+        add(content, hint, 4, 0, 4, 8);
+        final List<Integer> ord = order();
+        for (int i = 0; i < ord.size(); i++) {
+            final Models.M m = Models.byNum(ord.get(i));
+            LinearLayout r = horiz();
+            r.setBackground(box(0xFF202326, 0xFF303438, 8));
+            r.setPadding(dp(9), dp(7), dp(9), dp(7));
+            r.setMinimumHeight(dp(32));
+            r.addView(tv("☰", 16, 0xFFBBBBBB, false));
+            TextView nmv = tv(m.name, 12, WHITE, false);
+            nmv.setPadding(dp(8), 0, dp(8), 0);
+            r.addView(nmv, new LinearLayout.LayoutParams(0, -2, 1f));
+            int pi = java.util.Arrays.asList(Models.PROVIDERS).indexOf(m.provider);
+            r.addView(dot(SHORT[pi], PCOL[pi], 20), lp(dp(20), dp(20)));
+            TextView nn = tv((i + 1) + ".", 12, WHITE, false);
+            nn.setPadding(dp(8), 0, 0, 0);
+            r.addView(nn);
+            r.setOnClickListener(v -> {
+                String[] it = {"העלה למעלה", "הורד למטה", "העבר לראש הרשימה"};
+                dlg().setTitle(m.name).setItems(it, (d, x) -> {
+                    int j = ord.indexOf(m.n);
+                    ord.remove(j);
+                    if (x == 0) ord.add(Math.max(0, j - 1), m.n);
+                    else if (x == 1) ord.add(Math.min(ord.size(), j + 1), m.n);
+                    else ord.add(0, m.n);
+                    saveOrder(ord);
+                    show(3);
+                }).show();
+            });
+            add(content, r, 0, 3, 0, 3);
+        }
+        add(content, tv("בחירת מודל למשתמש ספציפי", 12, WHITE, true), 4, 13, 4, 4);
+        add(content, tv("אפשר לבחור מודל למספר מסוים", 10, 0xFFB7BDC3, false), 4, 0, 4, 8);
+        drop(content, null, "ברירת מחדל לכל המשתמשים", () -> {
+            final List<String> ns = Prefs.numbers(this);
+            if (ns.isEmpty()) { toast("אין מספרים ברשימה"); return; }
+            dlg().setTitle("בחר מספר").setItems(ns.toArray(new String[0]), (d, i) -> numberDialog(ns.get(i))).show();
+        });
+        add(content, tv("רמת תגובה כללית", 12, WHITE, false), 4, 10, 4, 4);
+        drop(content, null, levelName(Prefs.get(this, "level", "2")), () -> pickLevel(false, v -> { Prefs.put(this, "level", v); show(3); }));
+    }
+
+    void more() {
+        TextView sh = tv("רשימת פקודות SMS זמינות (לחיצה מעתיקה)", 11, 0xFFC0C5CA, false);
+        sh.setGravity(Gravity.CENTER);
+        add(content, sh, 0, 5, 0, 13);
+        for (String[] c : CMDS) {
+            LinearLayout r = horiz();
+            r.setBackground(box(0xFF25282C, 0, 16));
+            r.setPadding(dp(9), dp(5), dp(9), dp(5));
+            r.setMinimumHeight(dp(26));
+            TextView ds = tv(c[1], 11, WHITE, false);
+            r.addView(ds, new LinearLayout.LayoutParams(0, -2, 1f));
+            String first = c[0].split("\n")[0];
+            r.addView(pill(first, 0xFF1598E9, 0xFFFFFFFF, 10), lp(-2, -2));
+            final String cmd = c[0];
+            r.setOnClickListener(v -> copy(cmd));
+            add(content, r, 0, 4, 0, 4);
+        }
+        add(content, logCard(true), 0, 12, 0, 0);
+    }
 }
