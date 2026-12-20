@@ -36,17 +36,19 @@ import android.widget.Toast;
 import java.util.List;
 
 public class SmsAiActivity extends Activity {
-    static final String NL = Prefs.NL;
-    static final int BG = Color.parseColor("#0B1020");
-    static final int CARD = Color.parseColor("#151B2E");
-    static final int EDGE = Color.parseColor("#263150");
-    static final int TXT = Color.parseColor("#F1F5F9");
-    static final int MUTED = Color.parseColor("#A8B3CF");
-    static final int ACC = Color.parseColor("#2DD4BF");
-    static final int ACC2 = Color.parseColor("#6366F1");
-    static final int OK = Color.parseColor("#4ADE80");
-    static final int BAD = Color.parseColor("#F87171");
-    static final int FIELD = Color.parseColor("#0E1426");
+    static boolean DARK = false;
+static int ONACC = Color.WHITE;
+static final String NL = Prefs.NL;
+    static int BG = Color.parseColor("#0B1020");
+    static int CARD = Color.parseColor("#151B2E");
+    static int EDGE = Color.parseColor("#263150");
+    static int TXT = Color.parseColor("#F1F5F9");
+    static int MUTED = Color.parseColor("#A8B3CF");
+    static int ACC = Color.parseColor("#2DD4BF");
+    static int ACC2 = Color.parseColor("#6366F1");
+    static int OK = Color.parseColor("#4ADE80");
+    static int BAD = Color.parseColor("#F87171");
+    static int FIELD = Color.parseColor("#0E1426");
 
     static final String[] URLS = {
         "https://aistudio.google.com/apikey", "https://console.anthropic.com/settings/keys",
@@ -309,6 +311,18 @@ public class SmsAiActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+BG = org.fossify.commons.extensions.ContextKt.getProperBackgroundColor(this);
+TXT = org.fossify.commons.extensions.ContextKt.getProperTextColor(this);
+ACC = org.fossify.commons.extensions.ContextKt.getProperPrimaryColor(this);
+ACC2 = ACC;
+CARD = Color.argb(20, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
+EDGE = Color.argb(40, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
+MUTED = Color.argb(170, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
+ONACC = (Color.red(ACC) * 299 + Color.green(ACC) * 587 + Color.blue(ACC) * 114) / 1000 > 140 ? Color.BLACK : Color.WHITE;
+OK = Color.parseColor("#2E9E5B");
+BAD = Color.parseColor("#D64545");
+FIELD = Color.TRANSPARENT;
+
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(CARD);
         LinearLayout outer = new LinearLayout(this);
@@ -605,16 +619,4 @@ public class SmsAiActivity extends Activity {
 
     @Override
     protected void onPause() { super.onPause(); if (ready) save(); }
-}DARK = false;
-        BG = org.fossify.commons.extensions.ContextKt.getProperBackgroundColor(this);
-        TXT = org.fossify.commons.extensions.ContextKt.getProperTextColor(this);
-        ACC = org.fossify.commons.extensions.ContextKt.getProperPrimaryColor(this);
-        ACC2 = ACC;
-        CARD = (BG & 0x00FFFFFF) | 0x14000000 | ((TXT & 0x00FFFFFF) == 0 ? 0 : 0);
-        CARD = Color.argb(20, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
-        EDGE = Color.argb(40, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
-        MUTED = Color.argb(170, Color.red(TXT), Color.green(TXT), Color.blue(TXT));
-        ONACC = (Color.red(ACC) * 299 + Color.green(ACC) * 587 + Color.blue(ACC) * 114) / 1000 > 140 ? Color.BLACK : Color.WHITE;
-        OK = Color.parseColor("#2E9E5B");
-        BAD = Color.parseColor("#D64545");
-        FIELD = Color.TRANSPARENT;
+}
